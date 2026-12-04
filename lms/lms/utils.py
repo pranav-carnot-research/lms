@@ -1448,8 +1448,8 @@ def get_batch_students(filters, offset=0, limit_start=0, limit_page_length=None,
 		"LMS Batch Enrollment",
 		filters={"batch": batch},
 		fields=["member", "name"],
-		offset=start,
-		limit=page_length,
+		limit_start=start,
+		limit_page_length=page_length,
 		order_by="creation desc",
 	)
 
