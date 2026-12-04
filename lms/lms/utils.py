@@ -1559,6 +1559,8 @@ def get_batch_student_details(student):
 		["full_name", "email", "username", "last_active", "user_image"],
 		as_dict=True,
 	)
+	if not details:
+		return None
 	details.last_active = format_datetime(details.last_active, "dd MMM YY")
 	details.name = student.name
 	details.assessments = frappe._dict()

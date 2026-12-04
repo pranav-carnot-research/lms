@@ -75,14 +75,10 @@
 			</div>
 			<router-link
 				:to="{ name: 'CourseForm', params: { courseName: 'new' } }"
-				class="mt-4"
+				class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 text-sm rounded-md bg-surface-gray-2 hover:bg-surface-gray-3 active:bg-surface-gray-4 text-ink-gray-8 transition-colors"
 			>
-				<Button>
-					<template #prefix>
-						<Plus class="size-4 stroke-1.5" />
-					</template>
-					{{ __('Create Course') }}
-				</Button>
+				<Plus class="size-4 stroke-1.5" />
+				{{ __('Create Course') }}
 			</router-link>
 		</div>
 
@@ -175,18 +171,16 @@
 									{{ __('Join') }}
 								</a>
 							</div>
-							<Tooltip
+							<div
 								v-else-if="hasClassEnded(cls)"
-								:text="__('This class has ended')"
-								placement="right"
+								class="relative group flex items-center space-x-2 text-ink-amber-3 w-fit cursor-default"
 							>
-								<div class="flex items-center space-x-2 text-ink-amber-3 w-fit">
-									<Info class="w-4 h-4 stroke-1.5" />
-									<span>
-										{{ __('Ended') }}
-									</span>
+								<Info class="w-4 h-4 stroke-1.5" />
+								<span>{{ __('Ended') }}</span>
+								<div class="absolute bottom-full left-0 mb-1 hidden group-hover:block bg-surface-gray-7 text-ink-white text-xs px-2 py-1 rounded whitespace-nowrap pointer-events-none">
+									{{ __('This class has ended') }}
 								</div>
-							</Tooltip>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -195,7 +189,7 @@
 	</div>
 </template>
 <script setup lang="ts">
-import { Button, createResource, Tooltip } from 'frappe-ui'
+import { createResource } from 'frappe-ui'
 import { inject } from 'vue'
 import { useRouter } from 'vue-router'
 import {

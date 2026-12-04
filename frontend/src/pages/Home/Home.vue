@@ -11,7 +11,19 @@
 					{{ __('Hey') }}, {{ user.data?.full_name }} 👋
 				</div>
 				<div>
-					<TabButtons v-if="isAdmin" v-model="currentTab" :buttons="tabs" />
+					<div v-if="isAdmin" class="flex bg-surface-gray-2 rounded-md p-0.5 gap-0.5">
+					<button
+						v-for="tab in tabs"
+						:key="tab.value"
+						@click="currentTab = tab.value"
+						class="px-3 py-1 text-sm rounded transition-colors"
+						:class="currentTab === tab.value
+							? 'bg-surface-white text-ink-gray-9 shadow-sm font-medium'
+							: 'text-ink-gray-6 hover:text-ink-gray-9'"
+					>
+						{{ tab.label }}
+					</button>
+				</div>
 					<div
 						v-else
 						@click="showStreakModal = true"
@@ -41,13 +53,7 @@
 </template>
 <script setup lang="ts">
 import { computed, inject, onMounted, ref } from 'vue'
-import {
-	Breadcrumbs,
-	call,
-	createResource,
-	TabButtons,
-	usePageMeta,
-} from 'frappe-ui'
+import { call, createResource, usePageMeta } from 'frappe-ui'
 import { sessionStore } from '@/stores/session'
 import StudentHome from '@/pages/Home/StudentHome.vue'
 import AdminHome from '@/pages/Home/AdminHome.vue'
